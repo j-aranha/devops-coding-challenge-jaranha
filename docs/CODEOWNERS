@@ -1,0 +1,17 @@
+# Infrastructure requires DevOps review
+# This assessment repository contains infrastructure code that should be reviewed by DevOps team
+
+# OpenTofu/Terraform files
+*.tf @opendriven/devops
+*.tfvars.example @opendriven/devops
+*.tfvars.json @opendriven/devops
+
+# Infrastructure directories
+/iac/ @opendriven/deveps
+
+# Kubernetes manifests
+/k8s/ @opendriven/devops
+/argocd/ @opendriven/devops
+
+# GitHub Actions workflows
+/.github/workflows/ @opendriven/devops

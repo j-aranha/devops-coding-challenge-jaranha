@@ -1,0 +1,34 @@
+name: Infrastructure CI/CD
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'iac/**'
+
+jobs:
+  plan-apply:
+    runs-on: ubuntu-latest
+    environment: dev
+    permissions:
+      id-token: write
+      contents: read
+      pull-requests: write
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup OpenTofu
+        uses: opentofu/setup-opentofu@v1
+        with:
+          tofu_version: 1.8.0
+
+      - name: Azure Login
+        uses: azure/login@v2
+        with:
+          creds: ${{ secrets.AZURE_CREDENTIALS }}
+
+      - name: OpenTofu Workflow (STUB)
+        working-directory: iac/terraform
+        run: |
+          echo "Implement OpenTofu automation workflow"

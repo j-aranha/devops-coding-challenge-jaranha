@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DevOps Starter App</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #333;
+        }
+        .container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            padding: 40px;
+            max-width: 800px;
+            width: 90%;
+        }
+        h1 {
+            color: #667eea;
+            margin-bottom: 10px;
+            font-size: 2.5em;
+        }
+        .subtitle {
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 1.1em;
+        }
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+        .info-card {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 4px solid #667eea;
+        }
+        .info-card h3 {
+            color: #667eea;
+            margin-bottom: 10px;
+            font-size: 1em;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .info-card p {
+            color: #333;
+            font-size: 1.2em;
+            font-weight: 600;
+            word-break: break-all;
+        }
+        .status {
+            display: inline-block;
+            padding: 8px 16px;
+            background: #10b981;
+            color: white;
+            border-radius: 20px;
+            font-weight: 600;
+            margin-top: 20px;
+        }
+        .loading {
+            text-align: center;
+            color: #666;
+            padding: 20px;
+        }
+        .timestamp {
+            text-align: center;
+            color: #999;
+            margin-top: 30px;
+            font-size: 0.9em;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🚀 DevOps Starter App</h1>
+        <p class="subtitle">Running on Azure Kubernetes Service</p>
+
+        <div class="status">✓ Application Healthy</div>
+
+        <div class="info-grid">
+            <div class="info-card">
+                <h3>Environment</h3>
+                <p id="environment">Loading...</p>
+            </div>
+            <div class="info-card">
+                <h3>Application Version</h3>
+                <p id="version">Loading...</p>
+            </div>
+            <div class="info-card">
+                <h3>Cluster Name</h3>
+                <p id="cluster">Loading...</p>
+            </div>
+            <div class="info-card">
+                <h3>Namespace</h3>
+                <p id="namespace">Loading...</p>
+            </div>
+        </div>
+
+        <div class="timestamp">
+            <p>Loaded at: <span id="timestamp"></span></p>
+        </div>
+    </div>
+
+    <script>
+        // Load configuration from environment (injected by entrypoint script)
+        fetch('/config.json')
+            .then(response => response.json())
+            .then(config => {
+                document.getElementById('environment').textContent = config.environment || 'development';
+                document.getElementById('version').textContent = config.version || '1.0.0';
+                document.getElementById('cluster').textContent = config.cluster || 'aks-cluster';
+                document.getElementById('namespace').textContent = config.namespace || 'default';
+            })
+            .catch(error => {
+                console.error('Error loading config:', error);
+                document.getElementById('environment').textContent = 'dev';
+                document.getElementById('version').textContent = '1.0.0';
+                document.getElementById('cluster').textContent = 'local';
+                document.getElementById('namespace').textContent = 'app';
+            });
+
+        // Set current timestamp
+        document.getElementById('timestamp').textContent = new Date().toLocaleString();
+    </script>
+</body>
+</html>
